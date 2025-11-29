@@ -1,0 +1,296 @@
+local Fly = {}
+
+local localplayer
+local animation2
+local animation
+local animation3
+local animation4
+local hover = "rbxassetid://"
+local fly = "rbxassetid://"
+local r = "rbxassetid://"
+local l = "rbxassetid://"
+local character
+local loader
+local loader2
+local loader3
+local loader4
+local L_143_
+local L_144_
+local flying
+local L_147_
+local L_148_
+local L_149_
+local L_150_
+
+function Fly.Flying(t)
+	if t == true then
+		localplayer = game.Players.LocalPlayer
+		animation2 = Instance.new("Animation")
+		animation = Instance.new("Animation")
+		animation3 = Instance.new("Animation")
+		animation4 = Instance.new("Animation")
+		hover = "rbxassetid://"
+		local plr = game.Players.LocalPlayer
+		fly = "rbxassetid://"
+		r = "rbxassetid://"
+		l = "rbxassetid://"
+		character = plr.Character
+		animation.AnimationId = fly
+		animation2.AnimationId = hover
+		animation3.AnimationId = r
+		animation4.AnimationId = l
+		loader = character:WaitForChild("Humanoid"):LoadAnimation(animation)
+		loader2 = character:WaitForChild("Humanoid"):LoadAnimation(animation2)
+		loader3 = character:WaitForChild("Humanoid"):LoadAnimation(animation3)
+		loader4 = character:WaitForChild("Humanoid"):LoadAnimation(animation4)
+		L_143_ = game.Players.LocalPlayer
+		L_144_ = L_143_:GetMouse()
+		localplayer = L_143_
+		if workspace:FindFirstChild("Core") then
+			workspace.Core:Destroy()
+		end
+		local L_145_ = Instance.new("Part")
+		L_145_.Name = "Core"
+		L_145_.Size = Vector3.new(0.05, 0.05, 0.05)
+		spawn(
+			function()
+				L_145_.Parent = workspace
+				local L_152_ = Instance.new("Weld", L_145_)
+				L_152_.Part0 = L_145_
+				L_152_.Part1 = localplayer.Character.LowerTorso
+				L_152_.C0 = CFrame.new(0, 0, 0)
+			end
+		)
+		workspace:WaitForChild("Core")
+		local L_146_ = workspace.Core
+		flying = true
+		L_147_ = 10
+		L_148_ = {
+			a = false,
+			d = false,
+			w = false,
+			s = false
+		}
+
+		L_149_ =
+			L_144_.KeyDown:connect(
+				function(L_156_arg0)
+					if not L_146_ or not L_146_.Parent then
+					flying = false
+					L_149_:disconnect()
+					L_150_:disconnect()
+					return
+				end
+					if L_156_arg0 == "x" then
+					if flying == true then
+						flying = false
+						loader:Play()
+						loader:Stop()
+						-- hover
+						loader2:Play()
+						loader2:Stop()
+					else
+						flying = true
+						local animation3 = Instance.new("Animation")
+						local r = "rbxassetid://"
+						animation3.AnimationId = r
+						local loader3111 = character:WaitForChild("Humanoid"):LoadAnimation(animation3)
+						loader3111:Play()
+						wait(3)
+						loader:Play()
+						loader:Stop()
+						-- hover
+						loader2:Play()
+						L_151_func()
+					end
+				elseif L_156_arg0 == "w" then
+					if flying == true then
+						L_148_.w = true
+						loader2:Play()
+						loader2:Stop()
+						loader:Play()
+						loader2:Play()
+						-- fly
+						loader2:Stop()
+					end
+				elseif L_156_arg0 == "s" then
+					L_148_.s = true
+					if flying == true then
+						loader2:Play()
+						loader2:Stop()
+						loader:Play()
+						loader2:Play()
+						loader2:Stop()
+					end
+				elseif L_156_arg0 == "a" then
+					L_148_.a = true
+					if flying == true then
+						loader:Play()
+						loader:Stop()
+						loader2:Play()
+						loader2:Stop()
+						loader3:Play()
+						loader4:Play()
+						loader4:Stop()
+					end
+				elseif L_156_arg0 == "d" then
+					L_148_.d = true
+					if flying == true then
+						loader:Play()
+						loader:Stop()
+						loader2:Play()
+						loader2:Stop()
+						loader3:Play()
+						loader3:Stop()
+						loader4:Play()
+					end
+				end
+				end
+			)
+
+		L_150_ =
+			L_144_.KeyUp:connect(
+				function(L_157_arg0)
+					if L_157_arg0 == "w" then
+					L_148_.w = false
+					wait()
+					if flying == true then
+						loader:Play()
+						--]]
+						loader:Stop()
+						-- hover
+						loader3:Play()
+						loader3:Stop()
+						loader4:Play()
+						loader4:Stop()
+						loader2:Play()
+					end
+				elseif L_157_arg0 == "s" then
+					L_148_.s = false
+					if flying == true then
+						loader:Play()
+						loader:Stop()
+						-- hover
+						loader2:Play()
+						loader3:Play()
+						loader3:Stop()
+						loader4:Play()
+						loader4:Stop()
+					end
+				elseif L_157_arg0 == "a" then
+					L_148_.a = false
+					if flying == true then
+						loader:Play()
+						loader:Stop()
+						loader2:Play()
+						loader3:Play()
+						loader3:Stop()
+						loader4:Play()
+						loader4:Stop()
+					end
+				elseif L_157_arg0 == "d" then
+					L_148_.d = false
+					if flying == true then
+						loader:Play()
+						loader:Stop()
+						loader2:Play()
+						loader3:Play()
+						loader3:Stop()
+						loader4:Play()
+						loader4:Stop()
+					end
+				end
+				end
+			)
+
+		local function L_151_func()
+			local L_153_ = Instance.new("BodyPosition", L_146_)
+			local L_154_ = Instance.new("BodyGyro", L_146_)
+			L_153_.Name = "EPIXPOS"
+			L_153_.maxForce = Vector3.new(math.huge, math.huge, math.huge)
+			L_153_.position = L_146_.Position
+			L_154_.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+			L_154_.cframe = L_146_.CFrame
+			repeat
+				wait()
+				localplayer.Character.Humanoid.PlatformStand = true
+				local L_155_ = L_154_.cframe - L_154_.cframe.p + L_153_.position
+				if not L_148_.w and not L_148_.s and not L_148_.a and not L_148_.d then
+					L_147_ = 10
+				end
+				if L_148_.w then
+					L_155_ = L_155_ + workspace.CurrentCamera.CoordinateFrame.lookVector * L_147_
+					L_147_ = L_147_ + 0
+				end
+				if L_148_.s then
+					L_155_ = L_155_ - workspace.CurrentCamera.CoordinateFrame.lookVector * L_147_
+					L_147_ = L_147_ + 0
+				end
+				if L_148_.d then
+					L_155_ = L_155_ * CFrame.new(L_147_, 0, 0)
+					L_147_ = L_147_ + 0
+				end
+				if L_148_.a then
+					L_155_ = L_155_ * CFrame.new(-L_147_, 0, 0)
+					L_147_ = L_147_ + 0
+				end
+				if L_147_ > 10 then
+					L_147_ = 10
+				end
+				L_153_.position = L_155_.p
+				if L_148_.w then
+					L_154_.cframe =
+						workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(-math.rad(L_147_ * 0), 0, 0)
+				elseif L_148_.s then
+					L_154_.cframe =
+						workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(math.rad(L_147_ * 0), 0, 0)
+				else
+					L_154_.cframe = workspace.CurrentCamera.CoordinateFrame
+				end
+			until flying == false
+			if L_154_ then
+				L_154_:Destroy()
+			end
+			if L_153_ then
+				L_153_:Destroy()
+			end
+			flying = false
+			localplayer.Character.Humanoid.PlatformStand = false
+			L_147_ = 25
+		end
+
+		L_151_func()
+	else
+		flying = false
+		L_149_:Disconnect()
+		L_150_:Disconnect()
+		localplayer.Character.Humanoid.PlatformStand = false
+		if workspace:FindFirstChild("Core") then
+			workspace.Core:Destroy()
+		end
+		if loader then
+			loader:Stop()
+			loader:Destroy()
+		end
+		if loader2 then
+			loader2:Stop()
+			loader2:Destroy()
+		end
+		if loader3 then
+			loader3:Stop()
+			loader3:Destroy()
+		end
+		if loader4 then
+			loader4:Stop()
+			loader4:Destroy()
+		end
+		if character then
+			character.Humanoid.PlatformStand = false
+		end
+		if workspace:FindFirstChild("Core") then
+			workspace.Core:Destroy()
+		end
+	end
+end
+
+return Fly
